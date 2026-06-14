@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Blog - Event Hive</title>
+<meta name="description" content="Read the latest news, tips and stories about events, concerts and live experiences in Pakistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="container nav-wrap">
+  <a href="index.html" class="logo">Event Hive</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="blog.html">Blog</a></li>
+  </ul>
+  <div class="nav-cta"><a href="login.html" class="btn btn-outline">Login</a><a href="login.html?mode=signup" class="btn btn-primary">Register</a></div>
+  <button class="menu-toggle">☰</button>
+</div></nav>
+<header class="page-header"><div class="container"><h1>Event Hive Blog</h1>
+<p>News, tips & stories from the events world</p>
+<div class="crumbs"><a href="index.html">Home</a> / Blog</div></div></header>
+
+<section class="section"><div class="container">
+  <div id="blog-featured" class="grid grid-2" style="background:#fff;border-radius:24px;padding:30px;box-shadow:0 4px 20px rgba(0,0,0,.05);margin-bottom:50px"></div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:30px">
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button class="btn blog-cat active" data-cat="all" style="background:var(--grad);color:#fff;padding:8px 16px;font-size:.85rem">All</button>
+      <button class="btn blog-cat" data-cat="Trending" style="background:#fff;border:1px solid #e2e8f0;color:#64748B;padding:8px 16px;font-size:.85rem">Trending</button>
+      <button class="btn blog-cat" data-cat="Tips" style="background:#fff;border:1px solid #e2e8f0;color:#64748B;padding:8px 16px;font-size:.85rem">Tips</button>
+      <button class="btn blog-cat" data-cat="Music" style="background:#fff;border:1px solid #e2e8f0;color:#64748B;padding:8px 16px;font-size:.85rem">Music</button>
+      <button class="btn blog-cat" data-cat="Tech" style="background:#fff;border:1px solid #e2e8f0;color:#64748B;padding:8px 16px;font-size:.85rem">Tech</button>
+      <button class="btn blog-cat" data-cat="Food" style="background:#fff;border:1px solid #e2e8f0;color:#64748B;padding:8px 16px;font-size:.85rem">Food</button>
+    </div>
+    <input id="blog-search" class="search-input" type="text" placeholder="🔍 Search posts..." style="min-width:240px">
+  </div>
+
+  <div id="blog-grid" class="grid grid-3"></div>
+
+  <div style="margin-top:50px;padding:36px;background:#fff;border-radius:18px">
+    <h3 style="margin-bottom:14px">Popular Tags</h3>
+    <div>
+      <span style="display:inline-block;margin:4px;padding:6px 14px;background:rgba(139,92,246,.1);color:var(--primary);border-radius:999px;font-size:.85rem;font-weight:500">#concerts</span>
+      <span style="display:inline-block;margin:4px;padding:6px 14px;background:rgba(236,72,153,.1);color:var(--secondary);border-radius:999px;font-size:.85rem;font-weight:500">#music</span>
+      <span style="display:inline-block;margin:4px;padding:6px 14px;background:rgba(6,182,212,.1);color:var(--accent);border-radius:999px;font-size:.85rem;font-weight:500">#sports</span>
+      <span style="display:inline-block;margin:4px;padding:6px 14px;background:rgba(16,185,129,.1);color:var(--success);border-radius:999px;font-size:.85rem;font-weight:500">#tech</span>
+      <span style="display:inline-block;margin:4px;padding:6px 14px;background:rgba(139,92,246,.1);color:var(--primary);border-radius:999px;font-size:.85rem;font-weight:500">#food</span>
+      <span style="display:inline-block;margin:4px;padding:6px 14px;background:rgba(236,72,153,.1);color:var(--secondary);border-radius:999px;font-size:.85rem;font-weight:500">#comedy</span>
+      <span style="display:inline-block;margin:4px;padding:6px 14px;background:rgba(6,182,212,.1);color:var(--accent);border-radius:999px;font-size:.85rem;font-weight:500">#startups</span>
+      <span style="display:inline-block;margin:4px;padding:6px 14px;background:rgba(16,185,129,.1);color:var(--success);border-radius:999px;font-size:.85rem;font-weight:500">#tips</span>
+    </div>
+  </div>
+</div></section>
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div class="about"><div class="logo" style="font-size:1.4rem">Event Hive</div>
+      <p>Pakistan's #1 platform for discovering and booking amazing live events.</p>
+      <div class="social-links"><a href="#">🐦</a><a href="#">📘</a><a href="#">📷</a><a href="#">💼</a><a href="#">▶️</a></div>
+    </div>
+    <div><h4>Quick Links</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="events.html">Events</a></li>
+      <li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li>
+    </ul></div>
+    <div><h4>Support</h4><ul>
+      <li><a href="contact.html">Contact Us</a></li><li><a href="faq.html">FAQ</a></li>
+      <li><a href="#">Refunds</a></li><li><a href="#">Terms & Privacy</a></li>
+    </ul></div>
+    <div><h4>Contact</h4><ul>
+      <li>📧 hello@eventhive.com</li><li>📞 +92 42-111-456-789</li>
+      <li>📍 Gulberg Commercial, Lahore</li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">© 2025 Event Hive. All rights reserved. Built with 💜 in Pakistan.</div>
+</div></footer>
+<script src="js/main.js"></script>
+<script type="module" src="js/sb.js"></script></body></html>

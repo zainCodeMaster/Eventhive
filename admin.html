@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Admin Dashboard - Event Hive</title>
+<meta name="description" content="Admin dashboard to manage Event Hive events and FAQs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .admin-shell{padding:120px 0 60px;min-height:100vh;background:#f8fafc}
+  .admin-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:30px}
+  .admin-head h1{font-size:2rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:30px}
+  .stat-card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,.04);border:1px solid #e2e8f0}
+  .stat-card .lbl{font-size:.85rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+  .stat-card .val{font-family:Poppins;font-weight:800;font-size:2.2rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-top:6px}
+  .admin-tabs{display:flex;gap:8px;background:#fff;padding:6px;border-radius:12px;margin-bottom:24px;box-shadow:0 2px 10px rgba(0,0,0,.04);width:fit-content}
+  .admin-tabs button{padding:10px 22px;border:none;background:transparent;font-weight:600;cursor:pointer;border-radius:8px;color:var(--muted);font-family:inherit}
+  .admin-tabs button.active{background:var(--grad);color:#fff}
+  .admin-panel{background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 20px rgba(0,0,0,.04);border:1px solid #e2e8f0}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+  .panel-head h3{font-size:1.3rem}
+  table.admin-table{width:100%;border-collapse:collapse}
+  table.admin-table th,table.admin-table td{padding:12px 10px;text-align:left;border-bottom:1px solid #e2e8f0;font-size:.9rem}
+  table.admin-table th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;background:#f8fafc}
+  table.admin-table tr:hover{background:#fafbff}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:600;background:#ede9fe;color:#6d28d9}
+  .row-actions{display:flex;gap:6px}
+  .icon-btn{border:none;background:#f1f5f9;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:.95rem;transition:all .2s}
+  .icon-btn:hover{background:var(--primary);color:#fff}
+  .icon-btn.del:hover{background:#ef4444}
+  /* Modal */
+  .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.7);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:2000}
+  .modal-overlay.show{display:flex}
+  .modal{background:#fff;border-radius:20px;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+  .modal h3{margin-bottom:20px;font-size:1.4rem}
+  .modal .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .modal .form-grid .full{grid-column:1/-1}
+  .modal label{display:block;font-size:.82rem;font-weight:600;margin-bottom:5px;color:#334155}
+  .modal input,.modal select,.modal textarea{width:100%;padding:10px 12px;border:2px solid #e2e8f0;border-radius:8px;font-size:.92rem;font-family:inherit}
+  .modal textarea{min-height:90px;resize:vertical}
+  .modal input:focus,.modal select:focus,.modal textarea:focus{outline:none;border-color:var(--primary)}
+  .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+  .empty{text-align:center;padding:50px;color:var(--muted)}
+  .access-denied{text-align:center;padding:80px 20px}
+  .access-denied h2{font-size:2rem;margin-bottom:10px}
+  .checkbox-row{display:flex;align-items:center;gap:8px;margin-top:6px}
+</style>
+</head>
+<body>
+<nav class="navbar"><div class="container nav-wrap">
+  <a href="index.html" class="logo">Event Hive</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="blog.html">Blog</a></li>
+  </ul>
+  <div class="nav-cta"></div>
+  <button class="menu-toggle">☰</button>
+</div></nav>
+
+<div id="admin-loading" class="admin-shell"><div class="container empty">Loading admin dashboard...</div></div>
+
+<div id="admin-denied" class="admin-shell" style="display:none">
+  <div class="container access-denied">
+    <h2>🔒 Access Denied</h2>
+    <p style="color:var(--muted);margin-bottom:20px">You don't have admin privileges. Please contact the site owner.</p>
+    <a href="index.html" class="btn btn-primary">Back to Home</a>
+  </div>
+</div>
+
+<div id="admin-root" class="admin-shell" style="display:none">
+  <div class="container">
+    <div class="admin-head">
+      <div>
+        <h1>⚙️ Admin Dashboard</h1>
+        <p style="color:var(--muted)">Manage events, FAQs, and content</p>
+      </div>
+      <a href="index.html" class="btn btn-outline">← View Site</a>
+    </div>
+
+    <div class="admin-stats">
+      <div class="stat-card"><div class="lbl">Total Events</div><div class="val" id="stat-events">0</div></div>
+      <div class="stat-card"><div class="lbl">Featured</div><div class="val" id="stat-featured">0</div></div>
+      <div class="stat-card"><div class="lbl">Total FAQs</div><div class="val" id="stat-faqs">0</div></div>
+      <div class="stat-card"><div class="lbl">Categories</div><div class="val" id="stat-cats">0</div></div>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="active" data-panel="events">📅 Events</button>
+      <button data-panel="faqs">❓ FAQs</button>
+    </div>
+
+    <!-- Events Panel -->
+    <div class="admin-panel" id="panel-events">
+      <div class="panel-head">
+        <h3>Manage Events</h3>
+        <button class="btn btn-primary" id="btn-new-event">+ New Event</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="admin-table" id="events-table">
+          <thead><tr><th>Title</th><th>Category</th><th>City</th><th>Date</th><th>Price</th><th>Featured</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FAQs Panel -->
+    <div class="admin-panel" id="panel-faqs" style="display:none">
+      <div class="panel-head">
+        <h3>Manage FAQs</h3>
+        <button class="btn btn-primary" id="btn-new-faq">+ New FAQ</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="admin-table" id="faqs-table">
+          <thead><tr><th>Question</th><th>Category</th><th>Order</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Event Modal -->
+<div class="modal-overlay" id="event-modal">
+  <div class="modal">
+    <h3 id="event-modal-title">New Event</h3>
+    <form id="event-form">
+      <input type="hidden" name="id">
+      <div class="form-grid">
+        <div class="full"><label>Title *</label><input name="title" required></div>
+        <div><label>Category *</label>
+          <select name="category" required>
+            <option>Music</option><option>Sports</option><option>Tech</option><option>Comedy</option>
+            <option>Food</option><option>Art</option><option>Theatre</option><option>Workshop</option>
+          </select>
+        </div>
+        <div><label>City *</label>
+          <select name="city" required>
+            <option>Lahore</option><option>Karachi</option><option>Islamabad</option><option>Faisalabad</option>
+            <option>Peshawar</option><option>Rawalpindi</option><option>Multan</option><option>Online</option>
+          </select>
+        </div>
+        <div><label>Date *</label><input type="date" name="event_date" required></div>
+        <div><label>Time</label><input name="event_time" placeholder="7:00 PM"></div>
+        <div><label>Price (₹) *</label><input type="number" name="price" min="0" required></div>
+        <div>
+          <label>&nbsp;</label>
+          <div class="checkbox-row"><input type="checkbox" name="featured" id="ev-featured"><label for="ev-featured" style="margin:0">⭐ Featured on homepage</label></div>
+        </div>
+        <div class="full"><label>Image URL</label><input type="url" name="image_url" placeholder="https://..."></div>
+        <div class="full"><label>Description</label><textarea name="description"></textarea></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Event</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- FAQ Modal -->
+<div class="modal-overlay" id="faq-modal">
+  <div class="modal">
+    <h3 id="faq-modal-title">New FAQ</h3>
+    <form id="faq-form">
+      <input type="hidden" name="id">
+      <div class="form-grid">
+        <div class="full"><label>Question *</label><input name="question" required></div>
+        <div class="full"><label>Answer *</label><textarea name="answer" required></textarea></div>
+        <div><label>Category</label>
+          <select name="category">
+            <option>General</option><option>Booking</option><option>Payment</option>
+            <option>Refunds</option><option>Account</option><option>Tickets</option>
+          </select>
+        </div>
+        <div><label>Sort Order</label><input type="number" name="sort_order" value="0"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save FAQ</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="module">
+  import { sb, getCurrentUser, isAdmin } from './js/sb.js';
+
+  const $ = s => document.querySelector(s);
+  const loadingEl = $('#admin-loading'), deniedEl = $('#admin-denied'), rootEl = $('#admin-root');
+
+  // Guard
+  const user = await getCurrentUser();
+  if (!user) { location.href = 'login.html'; }
+  const admin = await isAdmin(user.id);
+  loadingEl.style.display = 'none';
+  if (!admin) { deniedEl.style.display = 'block'; throw new Error('not admin'); }
+  rootEl.style.display = 'block';
+
+  // Tab switching
+  document.querySelectorAll('.admin-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.admin-tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const p = btn.dataset.panel;
+      $('#panel-events').style.display = p === 'events' ? 'block' : 'none';
+      $('#panel-faqs').style.display = p === 'faqs' ? 'block' : 'none';
+    });
+  });
+
+  // Modal helpers
+  function openModal(id) { document.getElementById(id).classList.add('show'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', e => e.target.closest('.modal-overlay').classList.remove('show')));
+  document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) o.classList.remove('show'); }));
+
+  // ====== EVENTS ======
+  async function loadEvents() {
+    const { data, error } = await sb.from('events').select('*').order('event_date', { ascending: true });
+    if (error) { alert('Error loading events: ' + error.message); return; }
+    const tbody = $('#events-table tbody');
+    tbody.innerHTML = data.length ? data.map(e => `
+      <tr>
+        <td><strong>${escapeHtml(e.title)}</strong></td>
+        <td><span class="badge">${escapeHtml(e.category)}</span></td>
+        <td>${escapeHtml(e.city)}</td>
+        <td>${e.event_date}</td>
+        <td>₹${e.price}</td>
+        <td>${e.featured ? '⭐' : '—'}</td>
+        <td><div class="row-actions">
+          <button class="icon-btn" data-edit="${e.id}" title="Edit">✏️</button>
+          <button class="icon-btn del" data-del="${e.id}" title="Delete">🗑️</button>
+        </div></td>
+      </tr>`).join('') : '<tr><td colspan="7" class="empty">No events yet. Click "+ New Event" to add one.</td></tr>';
+
+    // Stats
+    $('#stat-events').textContent = data.length;
+    $('#stat-featured').textContent = data.filter(e => e.featured).length;
+    $('#stat-cats').textContent = new Set(data.map(e => e.category)).size;
+
+    tbody.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => openEventModal(data.find(d => d.id === b.dataset.edit))));
+    tbody.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => deleteEvent(b.dataset.del)));
+  }
+
+  function openEventModal(ev) {
+    const form = $('#event-form');
+    form.reset();
+    $('#event-modal-title').textContent = ev ? 'Edit Event' : 'New Event';
+    if (ev) {
+      for (const k of ['id','title','category','city','event_date','event_time','price','image_url','description']) {
+        if (form[k]) form[k].value = ev[k] ?? '';
+      }
+      form.featured.checked = !!ev.featured;
+    }
+    openModal('event-modal');
+  }
+
+  $('#btn-new-event').addEventListener('click', () => openEventModal(null));
+
+  $('#event-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const payload = {
+      title: fd.get('title'), category: fd.get('category'), city: fd.get('city'),
+      event_date: fd.get('event_date'), event_time: fd.get('event_time') || null,
+      price: parseInt(fd.get('price')) || 0,
+      image_url: fd.get('image_url') || null,
+      description: fd.get('description') || null,
+      featured: fd.get('featured') === 'on'
+    };
+    const id = fd.get('id');
+    const { error } = id
+      ? await sb.from('events').update(payload).eq('id', id)
+      : await sb.from('events').insert(payload);
+    if (error) { alert('Error: ' + error.message); return; }
+    closeModal('event-modal'); loadEvents();
+  });
+
+  async function deleteEvent(id) {
+    if (!confirm('Delete this event?')) return;
+    const { error } = await sb.from('events').delete().eq('id', id);
+    if (error) { alert('Error: ' + error.message); return; }
+    loadEvents();
+  }
+
+  // ====== FAQs ======
+  async function loadFaqs() {
+    const { data, error } = await sb.from('faqs').select('*').order('sort_order').order('created_at');
+    if (error) { alert('Error loading FAQs: ' + error.message); return; }
+    const tbody = $('#faqs-table tbody');
+    tbody.innerHTML = data.length ? data.map(f => `
+      <tr>
+        <td><strong>${escapeHtml(f.question)}</strong><div style="color:var(--muted);font-size:.8rem;margin-top:4px">${escapeHtml(f.answer.slice(0,80))}${f.answer.length>80?'…':''}</div></td>
+        <td><span class="badge">${escapeHtml(f.category)}</span></td>
+        <td>${f.sort_order}</td>
+        <td><div class="row-actions">
+          <button class="icon-btn" data-edit-faq="${f.id}" title="Edit">✏️</button>
+          <button class="icon-btn del" data-del-faq="${f.id}" title="Delete">🗑️</button>
+        </div></td>
+      </tr>`).join('') : '<tr><td colspan="4" class="empty">No FAQs yet. Click "+ New FAQ" to add one.</td></tr>';
+    $('#stat-faqs').textContent = data.length;
+    tbody.querySelectorAll('[data-edit-faq]').forEach(b => b.addEventListener('click', () => openFaqModal(data.find(d => d.id === b.dataset.editFaq))));
+    tbody.querySelectorAll('[data-del-faq]').forEach(b => b.addEventListener('click', () => deleteFaq(b.dataset.delFaq)));
+  }
+
+  function openFaqModal(f) {
+    const form = $('#faq-form');
+    form.reset();
+    $('#faq-modal-title').textContent = f ? 'Edit FAQ' : 'New FAQ';
+    if (f) for (const k of ['id','question','answer','category','sort_order']) if (form[k]) form[k].value = f[k] ?? '';
+    openModal('faq-modal');
+  }
+
+  $('#btn-new-faq').addEventListener('click', () => openFaqModal(null));
+
+  $('#faq-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const payload = {
+      question: fd.get('question'), answer: fd.get('answer'),
+      category: fd.get('category') || 'General',
+      sort_order: parseInt(fd.get('sort_order')) || 0
+    };
+    const id = fd.get('id');
+    const { error } = id
+      ? await sb.from('faqs').update(payload).eq('id', id)
+      : await sb.from('faqs').insert(payload);
+    if (error) { alert('Error: ' + error.message); return; }
+    closeModal('faq-modal'); loadFaqs();
+  });
+
+  async function deleteFaq(id) {
+    if (!confirm('Delete this FAQ?')) return;
+    const { error } = await sb.from('faqs').delete().eq('id', id);
+    if (error) { alert('Error: ' + error.message); return; }
+    loadFaqs();
+  }
+
+  function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  loadEvents(); loadFaqs();
+</script>
+</body></html>

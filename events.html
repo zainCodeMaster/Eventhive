@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>All Events - Event Hive</title>
+<meta name="description" content="Browse all events across Pakistan. Filter by category, city, price and date to find your next experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="container nav-wrap">
+  <a href="index.html" class="logo">Event Hive</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="blog.html">Blog</a></li>
+  </ul>
+  <div class="nav-cta"><a href="login.html" class="btn btn-outline">Login</a><a href="login.html?mode=signup" class="btn btn-primary">Register</a></div>
+  <button class="menu-toggle">☰</button>
+</div></nav>
+<header class="page-header">
+  <div class="container"><h1>Discover Events</h1>
+  <p>Find amazing events happening near you</p>
+  <div class="crumbs"><a href="index.html">Home</a> / Events</div></div>
+</header>
+
+<section class="section" style="padding-top:50px">
+  <div class="container">
+    <div class="events-layout">
+      <aside class="filters">
+        <h4>🔍 Filters</h4>
+        <div class="filter-group">
+          <h4 style="font-size:.95rem">Category</h4>
+          <label><input type="checkbox" class="filter-cat" value="Music"> Music</label>
+          <label><input type="checkbox" class="filter-cat" value="Sports"> Sports</label>
+          <label><input type="checkbox" class="filter-cat" value="Tech"> Tech</label>
+          <label><input type="checkbox" class="filter-cat" value="Comedy"> Comedy</label>
+          <label><input type="checkbox" class="filter-cat" value="Food"> Food</label>
+          <label><input type="checkbox" class="filter-cat" value="Art"> Art</label>
+          <label><input type="checkbox" class="filter-cat" value="Theatre"> Theatre</label>
+          <label><input type="checkbox" class="filter-cat" value="Workshop"> Workshop</label>
+        </div>
+        <div class="filter-group">
+          <h4 style="font-size:.95rem">Max Price: <span id="price-val">₹5000</span></h4>
+          <input id="price-range" type="range" min="100" max="5000" step="100" value="5000">
+        </div>
+        <div class="filter-group">
+          <h4 style="font-size:.95rem">City</h4>
+          <label><input type="checkbox" class="filter-city" value="Lahore"> Lahore</label>
+          <label><input type="checkbox" class="filter-city" value="Karachi"> Karachi</label>
+          <label><input type="checkbox" class="filter-city" value="Islamabad"> Islamabad</label>
+          <label><input type="checkbox" class="filter-city" value="Faisalabad"> Faisalabad</label>
+          <label><input type="checkbox" class="filter-city" value="Peshawar"> Peshawar</label>
+          <label><input type="checkbox" class="filter-city" value="Rawalpindi"> Rawalpindi</label>
+          <label><input type="checkbox" class="filter-city" value="Multan"> Multan</label>
+          <label><input type="checkbox" class="filter-city" value="Online"> Online</label>
+        </div>
+      </aside>
+      <div>
+        <div class="events-toolbar">
+          <input id="events-search" class="search-input" type="text" placeholder="🔍 Search events..." style="flex:1;min-width:200px">
+          <span id="result-count" style="color:#64748B"></span>
+          <select id="sort-select" class="sort-select">
+            <option value="date">Sort: Date</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name">Name (A-Z)</option>
+          </select>
+          <div class="view-toggle">
+            <button class="active" data-view="grid">⊞ Grid</button>
+            <button data-view="list">☰ List</button>
+          </div>
+        </div>
+        <div id="events-grid" class="grid grid-3 events-grid"></div>
+        <div class="pagination">
+          <button>‹</button><button class="active">1</button><button>2</button><button>3</button><button>›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div class="about"><div class="logo" style="font-size:1.4rem">Event Hive</div>
+      <p>Pakistan's #1 platform for discovering and booking amazing live events.</p>
+      <div class="social-links"><a href="#">🐦</a><a href="#">📘</a><a href="#">📷</a><a href="#">💼</a><a href="#">▶️</a></div>
+    </div>
+    <div><h4>Quick Links</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="events.html">Events</a></li>
+      <li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li>
+    </ul></div>
+    <div><h4>Support</h4><ul>
+      <li><a href="contact.html">Contact Us</a></li><li><a href="faq.html">FAQ</a></li>
+      <li><a href="#">Refunds</a></li><li><a href="#">Terms & Privacy</a></li>
+    </ul></div>
+    <div><h4>Contact</h4><ul>
+      <li>📧 hello@eventhive.com</li><li>📞 +92 42-111-456-789</li>
+      <li>📍 Gulberg Commercial, Lahore</li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">© 2025 Event Hive. All rights reserved. Built with 💜 in Pakistan.</div>
+</div></footer>
+<script src="js/main.js"></script>
+<script type="module" src="js/sb.js"></script></body></html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Blog Post - Event Hive</title>
+<meta name="description" content="Read this article from the Event Hive blog.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="container nav-wrap">
+  <a href="index.html" class="logo">Event Hive</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="blog.html">Blog</a></li>
+  </ul>
+  <div class="nav-cta"><a href="login.html" class="btn btn-outline">Login</a><a href="login.html?mode=signup" class="btn btn-primary">Register</a></div>
+  <button class="menu-toggle">☰</button>
+</div></nav>
+<section style="padding-top:120px"><div class="container">
+  <div id="article" class="article">
+    <div id="article-hero" class="article-hero"></div>
+    <h1 id="article-title"></h1>
+    <div id="article-meta" class="meta"></div>
+    <div id="article-body" class="article-body"></div>
+    <div class="share">
+      <strong style="margin-right:auto">Share this post:</strong>
+      <button>🐦</button><button>📘</button><button>💼</button><button>🔗</button>
+    </div>
+    <div class="comments">
+      <h3 style="margin-bottom:20px">Comments</h3>
+      <form id="comment-form" class="form" style="margin-bottom:24px">
+        <div class="form-row">
+          <div class="form-group"><label>Name</label><input id="c-name" type="text" required></div>
+          <div class="form-group"><label>Email</label><input type="email" required></div>
+        </div>
+        <div class="form-group"><label>Comment</label><textarea id="c-msg" required></textarea></div>
+        <button class="btn btn-primary" type="submit">Post Comment</button>
+      </form>
+      <div id="comments-list">
+        <div class="comment"><div class="avatar">R</div><div><h5>Ahmed Khan</h5><div class="when">2 days ago</div><p>Great article! Very insightful and helpful.</p></div></div>
+        <div class="comment"><div class="avatar">P</div><div><h5>Ayesha Malik</h5><div class="when">5 days ago</div><p>Loved reading this. Looking forward to more posts!</p></div></div>
+      </div>
+    </div>
+  </div>
+  <section class="section">
+    <h2 class="section-title">Related Posts</h2>
+    <div id="related-posts" class="grid grid-3" style="margin-top:30px"></div>
+  </section>
+</div></section>
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div class="about"><div class="logo" style="font-size:1.4rem">Event Hive</div>
+      <p>Pakistan's #1 platform for discovering and booking amazing live events.</p>
+      <div class="social-links"><a href="#">🐦</a><a href="#">📘</a><a href="#">📷</a><a href="#">💼</a><a href="#">▶️</a></div>
+    </div>
+    <div><h4>Quick Links</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="events.html">Events</a></li>
+      <li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li>
+    </ul></div>
+    <div><h4>Support</h4><ul>
+      <li><a href="contact.html">Contact Us</a></li><li><a href="faq.html">FAQ</a></li>
+      <li><a href="#">Refunds</a></li><li><a href="#">Terms & Privacy</a></li>
+    </ul></div>
+    <div><h4>Contact</h4><ul>
+      <li>📧 hello@eventhive.com</li><li>📞 +92 42-111-456-789</li>
+      <li>📍 Gulberg Commercial, Lahore</li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">© 2025 Event Hive. All rights reserved. Built with 💜 in Pakistan.</div>
+</div></footer>
+<script src="js/main.js"></script>
+<script type="module" src="js/sb.js"></script></body></html>

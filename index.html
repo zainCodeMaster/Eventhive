@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Event Hive - Book Tickets for Concerts, Sports & More in Pakistan</title>
+<meta name="description" content="Book tickets for the best concerts, sports, comedy, tech and food events across Pakistan. Instant booking, secure payments, best prices on Event Hive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="container nav-wrap">
+  <a href="index.html" class="logo">Event Hive</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="blog.html">Blog</a></li>
+  </ul>
+  <div class="nav-cta"><a href="login.html" class="btn btn-outline">Login</a><a href="login.html?mode=signup" class="btn btn-primary">Register</a></div>
+  <button class="menu-toggle">☰</button>
+</div></nav>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <h1>Discover Amazing <span>Events</span> Near You</h1>
+    <p>Book tickets to concerts, sports, comedy, tech and more — all in one place.</p>
+    <form id="hero-search" class="search-box">
+      <input id="hero-q" type="text" placeholder="Search events, artists, cities...">
+      <button class="btn btn-primary" type="submit">🔍 Search</button>
+    </form>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Browse Categories</h2>
+    <p class="section-sub">Find events that match your passion</p>
+    <div id="cats-grid" class="grid grid-6"></div>
+  </div>
+</section>
+
+<section class="section" style="background:#fff">
+  <div class="container">
+    <h2 class="section-title">Featured Events</h2>
+    <p class="section-sub">Hand-picked events you'll love</p>
+    <div id="featured-events" class="grid grid-3"></div>
+    <div style="text-align:center;margin-top:36px"><a href="events.html" class="btn btn-primary">View All Events</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Book your tickets in 3 simple steps</p>
+    <div class="steps">
+      <div class="step reveal"><div class="num">1</div><h3>Discover</h3><p>Browse thousands of events across Pakistan and find the ones you love.</p></div>
+      <div class="step reveal"><div class="num">2</div><h3>Book</h3><p>Select your seats, fill in details and pay securely in seconds.</p></div>
+      <div class="step reveal"><div class="num">3</div><h3>Enjoy</h3><p>Receive instant e-tickets on email and walk straight into the venue.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section testimonials">
+  <div class="container">
+    <h2 class="section-title">What Our Users Say</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,.7)">Loved by millions across Pakistan</p>
+    <div id="test-track" class="testimonial-track"></div>
+    <div id="test-dots" class="carousel-dots"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="app-section">
+      <div class="col">
+        <h2>Get the Event Hive App</h2>
+        <p>Faster booking, exclusive offers, and instant notifications. Download today!</p>
+        <div class="app-btns">
+          <a class="app-btn" href="#">🍎 <div><small style="opacity:.7;display:block;font-size:.7rem">Download on the</small><strong>App Store</strong></div></a>
+          <a class="app-btn" href="#">▶ <div><small style="opacity:.7;display:block;font-size:.7rem">Get it on</small><strong>Google Play</strong></div></a>
+        </div>
+      </div>
+      <div class="col" style="text-align:center;font-size:8rem">📱</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="newsletter">
+      <h2>Never Miss an Event</h2>
+      <p>Subscribe to get weekly updates on the hottest events in your city.</p>
+      <form id="newsletter-form" class="news-form">
+        <input type="email" placeholder="Enter your email" required>
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#fff">
+  <div class="container">
+    <h2 class="section-title">Frequently Asked</h2>
+    <p class="section-sub">Quick answers to your top questions</p>
+    <div id="faq-preview" class="faq-list"></div>
+    <div style="text-align:center;margin-top:30px"><a href="faq.html" class="btn btn-outline">View All FAQs</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Latest from the Blog</h2>
+    <p class="section-sub">News, tips and stories from the events world</p>
+    <div id="blog-preview" class="grid grid-3"></div>
+    <div style="text-align:center;margin-top:36px"><a href="blog.html" class="btn btn-outline">Read More Posts</a></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <div class="logo" style="font-size:1.4rem">Event Hive</div>
+        <p>Pakistan's #1 platform for discovering and booking amazing live events. Concerts, sports, comedy, food and more.</p>
+        <div class="social-links">
+          <a href="#">🐦</a><a href="#">📘</a><a href="#">📷</a><a href="#">💼</a><a href="#">▶️</a>
+        </div>
+      </div>
+      <div><h4>Quick Links</h4><ul>
+        <li><a href="index.html">Home</a></li><li><a href="events.html">Events</a></li>
+        <li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li>
+      </ul></div>
+      <div><h4>Support</h4><ul>
+        <li><a href="contact.html">Contact Us</a></li><li><a href="faq.html">FAQ</a></li>
+        <li><a href="#">Refunds</a></li><li><a href="#">Terms & Privacy</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul>
+        <li>📧 hello@eventhive.com</li><li>📞 +92 42-111-456-789</li>
+        <li>📍 Gulberg Commercial, Lahore</li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© 2025 Event Hive. All rights reserved. Built with 💜 in Pakistan.</div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+<script type="module" src="js/sb.js"></script>
+</body>
+</html>

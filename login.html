@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Login / Register - Event Hive</title>
+<meta name="description" content="Login or create your Event Hive account to book tickets and manage your events.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 24px 60px;background:linear-gradient(135deg,#0F172A 0%,#1e1b4b 50%,#581c87 100%);position:relative;overflow:hidden}
+  .auth-wrap::before,.auth-wrap::after{content:"";position:absolute;border-radius:50%;filter:blur(100px);opacity:.4}
+  .auth-wrap::before{width:400px;height:400px;background:#EC4899;top:-100px;right:-100px}
+  .auth-wrap::after{width:350px;height:350px;background:#06B6D4;bottom:-100px;left:-100px}
+  .auth-card{position:relative;z-index:2;width:100%;max-width:460px;background:rgba(255,255,255,.98);backdrop-filter:blur(20px);border-radius:24px;padding:40px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+  .auth-card h2{font-size:1.8rem;margin-bottom:8px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .auth-card .sub{color:var(--muted);margin-bottom:28px}
+  .auth-tabs{display:flex;background:#f1f5f9;border-radius:12px;padding:5px;margin-bottom:24px}
+  .auth-tabs button{flex:1;padding:10px;border:none;background:transparent;font-weight:600;cursor:pointer;border-radius:8px;color:var(--muted);transition:all .25s}
+  .auth-tabs button.active{background:#fff;color:var(--primary);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .auth-card .form-group{margin-bottom:16px}
+  .auth-card label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;color:#334155}
+  .auth-card input{width:100%;padding:12px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:.95rem;font-family:inherit;transition:border-color .2s}
+  .auth-card input:focus{outline:none;border-color:var(--primary)}
+  .auth-card .btn{width:100%;justify-content:center;padding:14px}
+  .auth-msg{padding:12px;border-radius:10px;font-size:.88rem;margin-bottom:16px;display:none}
+  .auth-msg.ok{background:#d1fae5;color:#065f46;display:block}
+  .auth-msg.err{background:#fee2e2;color:#991b1b;display:block}
+  .auth-foot{text-align:center;margin-top:18px;font-size:.88rem;color:var(--muted)}
+  .auth-foot a{color:var(--primary);font-weight:600}
+  .back-home{position:absolute;top:24px;left:24px;z-index:3;color:#fff;font-weight:600;display:flex;align-items:center;gap:6px}
+</style>
+</head>
+<body>
+<a href="index.html" class="back-home">← Back to Home</a>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <button id="tab-login" class="active" data-mode="login">Login</button>
+      <button id="tab-signup" data-mode="signup">Sign Up</button>
+    </div>
+    <h2 id="auth-title">Welcome Back 👋</h2>
+    <p class="sub" id="auth-sub">Login to book events and manage your tickets</p>
+    <div id="auth-msg" class="auth-msg"></div>
+    <form id="auth-form">
+      <div class="form-group" id="g-name" style="display:none">
+        <label>Full Name</label>
+        <input type="text" name="full_name" placeholder="Ali Hassan">
+      </div>
+      <div class="form-group" id="g-phone" style="display:none">
+        <label>Phone</label>
+        <input type="tel" name="phone" placeholder="+91 98765 43210">
+      </div>
+      <div class="form-group">
+        <label>Email *</label>
+        <input type="email" name="email" required placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password *</label>
+        <input type="password" name="password" required minlength="6" placeholder="Min 6 characters">
+      </div>
+      <button type="submit" class="btn btn-primary" id="auth-submit">Login →</button>
+    </form>
+    <div class="auth-foot">
+      <span id="auth-switch-text">New to Event Hive? <a href="#" id="switch-link">Create an account</a></span>
+    </div>
+  </div>
+</div>
+<script type="module">
+  import { sb, getCurrentUser, isAdmin } from './js/sb.js';
+
+  // If already logged in, send them home/admin
+  (async () => {
+    const user = await getCurrentUser();
+    if (user) {
+      const admin = await isAdmin(user.id);
+      location.href = admin ? 'admin.html' : 'index.html';
+    }
+  })();
+
+  const params = new URLSearchParams(location.search);
+  let mode = params.get('mode') === 'signup' ? 'signup' : 'login';
+  const tabLogin = document.getElementById('tab-login');
+  const tabSignup = document.getElementById('tab-signup');
+  const gName = document.getElementById('g-name');
+  const gPhone = document.getElementById('g-phone');
+  const title = document.getElementById('auth-title');
+  const sub = document.getElementById('auth-sub');
+  const submit = document.getElementById('auth-submit');
+  const switchText = document.getElementById('auth-switch-text');
+  const msg = document.getElementById('auth-msg');
+
+  function setMode(m) {
+    mode = m;
+    tabLogin.classList.toggle('active', m === 'login');
+    tabSignup.classList.toggle('active', m === 'signup');
+    gName.style.display = m === 'signup' ? 'block' : 'none';
+    gPhone.style.display = m === 'signup' ? 'block' : 'none';
+    title.textContent = m === 'signup' ? 'Create Account 🎉' : 'Welcome Back 👋';
+    sub.textContent = m === 'signup' ? 'Join Event Hive and start booking amazing events' : 'Login to book events and manage your tickets';
+    submit.textContent = m === 'signup' ? 'Create Account →' : 'Login →';
+    switchText.innerHTML = m === 'signup'
+      ? 'Already have an account? <a href="#" id="switch-link">Login</a>'
+      : 'New to Event Hive? <a href="#" id="switch-link">Create an account</a>';
+    bindSwitch();
+    msg.className = 'auth-msg'; msg.textContent = '';
+  }
+  function bindSwitch() {
+    document.getElementById('switch-link')?.addEventListener('click', e => {
+      e.preventDefault(); setMode(mode === 'login' ? 'signup' : 'login');
+    });
+  }
+  tabLogin.addEventListener('click', () => setMode('login'));
+  tabSignup.addEventListener('click', () => setMode('signup'));
+  bindSwitch();
+  setMode(mode);
+
+  document.getElementById('auth-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    msg.className = 'auth-msg';
+    const fd = new FormData(e.target);
+    const email = fd.get('email').toString().trim();
+    const password = fd.get('password').toString();
+    submit.disabled = true;
+    submit.textContent = 'Please wait...';
+    try {
+      if (mode === 'signup') {
+        const { data, error } = await sb.auth.signUp({
+          email, password,
+          options: {
+            emailRedirectTo: `${window.location.origin}/`,
+            data: {
+              full_name: fd.get('full_name')?.toString() || '',
+              phone: fd.get('phone')?.toString() || ''
+            }
+          }
+        });
+        if (error) throw error;
+        if (data.session) {
+          msg.className = 'auth-msg ok'; msg.textContent = '✅ Account created! Redirecting...';
+          setTimeout(() => location.href = 'index.html', 800);
+        } else {
+          msg.className = 'auth-msg ok'; msg.textContent = '✅ Check your email to confirm your account, then login.';
+          setMode('login');
+        }
+      } else {
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        const admin = await isAdmin(data.user.id);
+        msg.className = 'auth-msg ok'; msg.textContent = '✅ Login successful! Redirecting...';
+        setTimeout(() => location.href = admin ? 'admin.html' : 'index.html', 600);
+      }
+    } catch (err) {
+      msg.className = 'auth-msg err'; msg.textContent = '❌ ' + (err.message || 'Something went wrong');
+    } finally {
+      submit.disabled = false;
+      submit.textContent = mode === 'signup' ? 'Create Account →' : 'Login →';
+    }
+  });
+</script>
+</body></html>
